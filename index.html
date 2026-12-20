@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You, Baby</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url("background.jpg") center center / cover fixed;
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+/* =========================================
+   تنسيق الشريحة الأولى
+   ========================================= */
+.container {
+    text-align: center;
+    padding: 25px;
+}
+
+.cat {
+    width: min(75vw, 380px);
+    height: 380px;
+    object-fit: contain;
+    cursor: pointer;
+    animation: float 3s ease-in-out infinite;
+    transition: transform .3s;
+}
+
+.cat:hover {
+    transform: scale(1.04);
+}
+
+.title {
+    color: #292020;
+    font-size: 34px;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+.subtitle {
+    color: #9e727a;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-top: 13px;
+}
+
+.instruction {
+    color: #ad7887;
+    font-size: 12px;
+    margin-top: 25px;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes blink {
+    50% { opacity: .45; }
+}
+
+/* زر التحكم بالأغنية */
+.music-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid #ffb3c6;
+    color: #8c5260;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 1001;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    display: none;
+}
+
+/* =========================================
+   تنسيق الشريحة الثانية
+   ========================================= */
+#memoryScene {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #fdf6ec;
+    text-align: center;
+    padding-bottom: 100px;
+    position: relative;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* بتلات الورد المتساقطة */
+.petal {
+    position: fixed;
+    top: -30px;
+    width: 16px;
+    height: 22px;
+    background: radial-gradient(circle at 30% 30%, #ffc2d1, #ff8fab);
+    border-radius: 150% 0 150% 0;
+    opacity: 0.85;
+    pointer-events: none;
+    z-index: 999;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.9; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+}
+
+/* شجرة الورد كبيرة بعرض الشاشة بالكامل */
+.top-flowers {
+    width: 100%;
+    max-width: 100%;
+    display: block;
+    margin: 0 auto;
+}
+
+/* الصورة والرسالة الأولى */
+#memoryContent {
+    opacity: 0;
+    transition: opacity 2s ease;
+    margin-top: -15px;
+    padding: 0 20px;
+}
+
+.memory-photo {
+    max-width: 280px;
+    width: 85%;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+#typewriterText {
+    max-width: 580px;
+    margin: 25px auto 90px;
+    font-size: 1.25rem;
+    color: #5c4033;
+    line-height: 1.9;
+    direction: rtl;
+}
+
+/* قسم البطاقة الوردية */
+.love-card-section {
+    margin: 130px auto;
+    padding: 0 15px;
+}
+
+.card-wrapper {
+    position: relative;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.card-bg {
+    width: 100%;
+    display: block;
+}
+
+.card-text {
+    position: absolute;
+    top: 66%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 72%;
+    color: #6d3b47;
+}
+
+.card-text .en {
+    font-size: 1.05rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    direction: ltr;
+}
+
+.card-text .ar {
+    font-size: 0.95rem;
+    color: #8c5260;
+    line-height: 1.5;
+    direction: rtl;
+}
+
+/* قسم القفل ولوحة الأرقام */
+.lock-section {
+    margin: 140px auto 60px;
+}
+
+.lock-btn {
+    background: #fff0f3;
+    border: 2px solid #ffb3c6;
+    border-radius: 50%;
+    width: 90px;
+    height: 90px;
+    font-size: 2.5rem;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(255, 143, 171, 0.25);
+    transition: transform 0.3s ease;
+}
+.lock-btn:hover {
+    transform: scale(1.1);
+}
+
+.lock-hint {
+    margin-top: 12px;
+    color: #8c5260;
+    font-size: 0.95rem;
+}
+
+/* لوحة الأرقام */
+#keypadBox {
+    display: none;
+    max-width: 260px;
+    margin: 25px auto 0;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 2px solid #ffe5ec;
+}
+
+#pinDisplay {
+    width: 100%;
+    height: 45px;
+    font-size: 1.5rem;
+    text-align: center;
+    letter-spacing: 8px;
+    border: 1px solid #ffb3c6;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    color: #6d3b47;
+    background: #fff8fa;
+}
+
+.keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    direction: ltr;
+}
+
+.key-btn {
+    padding: 12px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 12px;
+    background: #fff0f3;
+    color: #6d3b47;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.key-btn:hover {
+    background: #ffccd5;
+}
+
+.key-btn.action {
+    background: #ff8fab;
+    color: white;
+}
+
+/* =========================================
+   تنسيق الشريحة الثالثة (6 صور والرسالة)
+   ========================================= */
+#thirdScene {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #fdf6ec 0%, #f7e6d4 100%);
+    padding: 30px 15px 90px;
+    text-align: center;
+    position: relative;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.back-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid #e0c3a8;
+    color: #5c4033;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.polaroid-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 660px;
+    margin: 45px auto 60px;
+}
+
+.polaroid {
+    background: #ffffff;
+    padding: 10px 10px 28px 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    border-radius: 4px;
+    width: 185px;
+    transition: transform 0.3s ease;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    display: block;
+}
+
+.polaroid:nth-child(1) { transform: rotate(-4deg); }
+.polaroid:nth-child(2) { transform: rotate(3deg); }
+.polaroid:nth-child(3) { transform: rotate(-2deg); }
+.polaroid:nth-child(4) { transform: rotate(4deg); }
+.polaroid:nth-child(5) { transform: rotate(-3deg); }
+.polaroid:nth-child(6) { transform: rotate(2deg); }
+
+.polaroid:hover {
+    transform: scale(1.08) rotate(0deg);
+    z-index: 10;
+}
+
+.letter-paper {
+    background: #fffdf9;
+    max-width: 650px;
+    margin: 0 auto 70px;
+    padding: 40px 30px;
+    border-radius: 6px;
+    box-shadow: 0 12px 35px rgba(92, 64, 51, 0.12);
+    border: 1px solid #f0e2d0;
+    text-align: right;
+    direction: rtl;
+    line-height: 2.1;
+    font-size: 1.15rem;
+    color: #4a3525;
+}
+
+.forever-footer {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.heart-icon {
+    color: #9e2a2b;
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+}
+
+.forever-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: bold;
+    font-size: clamp(2.1rem, 5vw, 3.2rem);
+    color: #8b1e24;
+    margin: 0;
+}
+
+.forever-sub {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: #7a5c43;
+    margin-top: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="song.mp3" loop></audio>
+<button class="music-btn" id="musicToggle" onclick="toggleMusic()">🎵</button>
+
+<div class="container" id="firstScene">
+    <img src="cat.jpg" class="cat" onclick="openGift()" alt="A little gift">
+    <div class="title">For You, Baby</div>
+    <div class="subtitle">A LITTLE GIFT FROM MY HEART</div>
+    <div class="instruction">♡ Tap the gift ♡</div>
+</div>
+
+<div id="memoryScene">
+    <img src="top-flowers.png" alt="ورود" class="top-flowers">
+<div id="memoryContent">
+        <img src="memory.png" alt="ذكرياتنا" class="memory-photo">
+        <p id="typewriterText"></p>
+    </div>
+
+    <div class="love-card-section">
+        <div class="card-wrapper">
+            <img src="card.png" alt="بطاقة حب" class="card-bg">
+            <div class="card-text">
+                <div class="en">In your smile, I found my peace.<br>In your love, I found my home.</div>
+                <div class="ar">في ابتسامتك وجدتُ سلامي، وفي حبك وجدتُ وطني.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lock-section">
+        <button class="lock-btn" onclick="toggleKeypad()">🔒</button>
+        <div class="lock-hint">اضغط على القفل لإدخال الرمز</div>
+
+        <div id="keypadBox">
+            <input type="password" id="pinDisplay" readonly placeholder="••••">
+            <div class="keypad-grid">
+                <button class="key-btn" onclick="pressKey('1')">1</button>
+                <button class="key-btn" onclick="pressKey('2')">2</button>
+                <button class="key-btn" onclick="pressKey('3')">3</button>
+                <button class="key-btn" onclick="pressKey('4')">4</button>
+                <button class="key-btn" onclick="pressKey('5')">5</button>
+                <button class="key-btn" onclick="pressKey('6')">6</button>
+                <button class="key-btn" onclick="pressKey('7')">7</button>
+                <button class="key-btn" onclick="pressKey('8')">8</button>
+                <button class="key-btn" onclick="pressKey('9')">9</button>
+                <button class="key-btn action" onclick="clearPin()">مسح</button>
+                <button class="key-btn" onclick="pressKey('0')">0</button>
+                <button class="key-btn action" onclick="checkPin()">فتح</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="thirdScene">
+<button class="back-btn" onclick="backToSecond()">رجوع ❯</button>
+
+    <div class="polaroid-gallery">
+        <div class="polaroid"><img src="pic1.jpg" alt="ذكرى 1"></div>
+        <div class="polaroid"><img src="pic2.jpg" alt="ذكرى 2"></div>
+        <div class="polaroid"><img src="pic3.jpg" alt="ذكرى 3"></div>
+        <div class="polaroid"><img src="pic4.jpg" alt="ذكرى 4"></div>
+        <div class="polaroid"><img src="pic5.jpg" alt="ذكرى 5"></div>
+        <div class="polaroid"><img src="pic6.jpg" alt="ذكرى 6"></div>
+    </div>
+
+    <div class="letter-paper">
+        كانت سنة مليانة أيام ومواقف، حلوة وصعبة، بس أحلى ما فيها إنك كنت جزء من تفاصيلها. بحب ذكرياتنا العفوية، مزحاتنا، أحاديثنا اللي ما بتخلص، وحتى اللحظات اللي ما كان فيها كلام، بس كان فيها شعور حلو إننا لبعض.<br><br>
+        بعرف إنو مو كل الأيام كانت مثالية، ومو كل الظروف كانت سهلة، بس وجودك كان من الأشياء اللي بتخلّي الأيام ألطف، وبتخليني أبتسم لما أتذكرها.<br><br>
+        بتمنى لما نودّع هالسنة ونستقبل سنة جديدة، نكون حاملين معنا كل الحلو اللي عشناه، ونترك التعب ورا ظهرنا، ونصنع ذكريات أحلى وأكبر. بتمنى تضل المودة والرحمة رفيقة أيامنا، ونضل سند وطمأنينة لبعض.<br><br>
+        وإذا سألتني شو أحلى ذكرى بهالسنة، يمكن ما أقدر اختار موقف واحد، لأنو الحلو مو بس باللحظات اللي عشناها، الحلو بالشخص اللي عشتها معه.<br><br>
+        شكراً لأنك كنت جزءاً من سنتي، وقرةً لعيني، ورفيقاً لقلبي.<br><br>
+        كل سنة وإنت من أجمل أقداري، وكل سنة وإحنا أقرب، وأيامنا أحنّ، وأحلامنا أقرب للتحقيق. بحبك حمودتي، ويا رب تكون السنة الجاية بداية لكل شي حلو دعينا فيه سوا ❤️
+    </div>
+
+    <div class="forever-footer">
+        <div class="heart-icon">♡</div>
+        <h1 class="forever-title">I will always love you</h1>
+        <div class="forever-sub">From, your forever</div>
+    </div>
+</div>
+
+<script>
+const message = "ومع اقتراب نهاية عام 2026، أهديك هذه الذكريات التي كانت أجمل ما حملته لي أيامه، ولحظاتٍ أتمنى أن تبقى رفيقة قلوبنا في كل عام قادم.";
+let charIndex = 0;
+
+function openGift() {
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicToggle");
+    music.play().catch(() => {});
+    musicBtn.style.display = "block";
+
+    document.getElementById("firstScene").style.display = "none";
+    document.body.style.display = "block";
+    document.body.style.overflowY = "auto";
+    document.body.style.background = "#fdf6ec";
+
+    document.getElementById("memoryScene").style.display = "block";
+    createPetals();
+
+    setTimeout(() => {
+        document.getElementById("memoryContent").style.opacity = "1";
+        typeMessage();
+    }, 500);
+}
+
+function toggleMusic() {
+    const music = document.getElementById("bgMusic");
+    const btn = document.getElementById("musicToggle");
+    if (music.paused) {
+        music.play();
+        btn.textContent = "🎵";
+    } else {
+        music.pause();
+        btn.textContent = "🔇";
+    }
+}
+
+function typeMessage() {
+    if (charIndex < message.length) {
+        document.getElementById("typewriterText").innerHTML += message.charAt(charIndex);
+        charIndex++;
+        setTimeout(typeMessage, 55);
+    }
+}
+
+function createPetals() {
+    const scene = document.getElementById("memoryScene");
+    for (let i = 0; i < 25; i++) {
+        let petal = document.createElement("div");
+        petal.className = "petal";
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration = (Math.random() * 4 + 5) + "s";
+        petal.style.animationDelay = Math.random() * 5 + "s";
+        scene.appendChild(petal);
+    }
+}
+
+function toggleKeypad() {
+    const box = document.getElementById("keypadBox");
+    box.style.display = (box.style.display === "block") ? "none" : "block";
+}
+
+function pressKey(num) {
+    const display = document.getElementById("pinDisplay");
+    if (display.value.length < 4) {
+        display.value += num;
+    }
+}
+
+function clearPin() {
+    document.getElementById("pinDisplay").value = "";
+}
+function checkPin() {
+    const display = document.getElementById("pinDisplay");
+    if (display.value === "2003") {
+        document.getElementById("memoryScene").style.display = "none";
+        document.getElementById("thirdScene").style.display = "block";
+        window.scrollTo(0, 0);
+    } else {
+        alert("الرمز غير صحيح، حاول مرة أخرى ❤️");
+        clearPin();
+    }
+}
+
+function backToSecond() {
+    document.getElementById("thirdScene").style.display = "none";
+    document.getElementById("memoryScene").style.display = "block";
+    window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
